@@ -4,6 +4,8 @@ ensure that _editors cannot be used before being set.
 
 knockout editors for basic recall upon reload
 
+Remote DevtoolsExtended triggered by chrome.storage.onChange
+
 Change linearize to write into __qp[fileURL][line][col][turn][enters]
   * window.__qp_<fileURL> = []; 
   * var fnEnter = __qp[fileURL][line][col]; // line and col of function opening brace
