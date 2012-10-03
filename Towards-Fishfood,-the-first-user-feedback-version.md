@@ -1,5 +1,8 @@
-Switch to using canary on Mac
-  * Inspector.json mismatch causes protocol errors and surprising failures.
+Todo
+
+ensure that _editors cannot be used before being set.
+
+knockout editors for basic recall upon reload
 
 Change linearize to write into __qp[fileURL][line][col][turn][enters]
   * window.__qp_<fileURL> = []; 
@@ -10,8 +13,22 @@ When the editor opens a js file, eval __qp[fileURL] -> [line][col][turn][enters]
 
 As the mouse goes over editor, extract line/col info
 
-Present strings
+Present strings in table to the left of the source
+  * sync with lines of source
 
-Switch atopwi to websockets
+Add Feedback button
+  * Link github issues
+
+Bundle all three extensions into one for ease of install
+  * devtoolsExtended
+  * qpp
+  * (modified) devtools-save
+
+## Done
+
+Switch to using canary on Mac
+  * Inspector.json mismatch causes protocol errors and surprising failures.
+
+Switch atopwi to websockets << not needed
   * wait to hear about websockets vs chrome.debugger
-
+  * both use Inspector.json in trunk builds.
