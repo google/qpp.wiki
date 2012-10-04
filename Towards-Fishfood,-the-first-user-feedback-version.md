@@ -21,8 +21,14 @@ Present strings in table to the left of the source
 Add Feedback button
   * Link github issues
 
+More ways to save output
+  * HTTP PUT to Orion
+  * DAV support is in devtools-save, node module: https://github.com/mikedeboer/jsDAV
+
 Bundle all three extensions into one for ease of install
-  * devtoolsExtended
+  * devtoolsExtended can host others as built-ins.
+  ** change default extn URLs and enable by default
+  ** make extn id for devtools-save in QPP configurable
   * qpp
   * (modified) devtools-save
 
