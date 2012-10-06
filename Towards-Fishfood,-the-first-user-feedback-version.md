@@ -1,22 +1,18 @@
-Todo
+## Todo
 
-ensure that _editors cannot be used before being set.
-
-knockout editors for basic recall upon reload
-
-Remote DevtoolsExtended triggered by chrome.storage.onChange
+Intercept addListeners to track turns. Begin with window, 'load'.
+  * set global __qp.turn
 
 Change linearize to write into __qp[fileURL][line][col][turn][enters]
   * window.__qp_<fileURL> = []; 
   * var fnEnter = __qp[fileURL][line][col]; // line and col of function opening brace
-  * var run = fnEnter[__qp.turn] = ( fnEnter[__qp.turn] || 0 ) + 1;
+  * var enters = fnEnter[__qp.turn] = ( fnEnter[__qp.turn] || 0 ) + 1;
 
 When the editor opens a js file, eval __qp[fileURL] -> [line][col][turn][enters] = strings
 
-As the mouse goes over editor, extract line/col info
-
 Present strings in table to the left of the source
-  * sync with lines of source
+  * sync with lines of source using indicator grabber over line numbers
+  * alternate line coloring on source and data tables to visually connect them
 
 Add Feedback button
   * Link github issues
@@ -33,6 +29,12 @@ Bundle all three extensions into one for ease of install
   * (modified) devtools-save
 
 ## Done
+ensure that _editors cannot be used before being set.
+
+knockout editors for basic recall upon reload
+
+Remote DevtoolsExtended triggered by chrome.storage.onChange
+
 
 Switch to using canary on Mac
   * Inspector.json mismatch causes protocol errors and surprising failures.
