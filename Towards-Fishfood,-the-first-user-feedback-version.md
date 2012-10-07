@@ -28,6 +28,14 @@ Bundle all three extensions into one for ease of install
   * qpp
   * (modified) devtools-save
 
+On every function entry, 
+  * if (__qp[fileURL_line_col]) { return __qp[file_line_col].apply(this,arguments); }
+  * then if we edit file_URL at function line_col, 
+  * break on that line,
+  * compile the new source by eval on frame
+  * set the ref to the new function
+  * resume.
+
 ## Done
 ensure that _editors cannot be used before being set.
 
