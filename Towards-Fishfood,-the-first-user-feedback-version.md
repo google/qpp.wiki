@@ -1,18 +1,28 @@
 ## Todo
 
-Intercept addListeners to track turns. Begin with window, 'load'.
-  * set global __qp.turn
+preprocessingScript: 
+  * Upate Inspector.json, load dynamically for crx2app
+  * ExtensionServer.js line 400 add param
+  * wait for https://bugs.webkit.org/show_bug.cgi?id=80992 
 
-Change linearize to write into __qp[fileURL][line][col][turn][enters]
-  * window.__qp_<fileURL> = []; 
-  * var fnEnter = __qp[fileURL][line][col]; // line and col of function opening brace
-  * var enters = fnEnter[__qp.turn] = ( fnEnter[__qp.turn] || 0 ) + 1;
+event intercepts.
+ * fire load event after last script loaded. (not needed if preprocessingScript works).
+
+Change linearize to write into __qp[fileURL][offset][turn][callIndex]
+  * At the top of each file: window.__qp_Trace[window._qp.turn] git <fileURL> = {}; // keys offsets, values {} 
+  * var functionEntryCountByTurn = window.__qpF_fileURL[offset]; // position function opening brace
+  * var functionEntryCount = functionEntryCountByTurn[__qp.turn] = ( functionEntryCountByTurn[__qp.turn] || 0 ) + 1;
+  * window._qpThisTurnValues = window._qpV_<fileURL>[__qp.turn]; // top of file
+  * var functionEntryValues = window._qpThisTurnValues
+
 
 When the editor opens a js file, eval __qp[fileURL] -> [line][col][turn][enters] = strings
 
 Present strings in table to the left of the source
   * sync with lines of source using indicator grabber over line numbers
   * alternate line coloring on source and data tables to visually connect them
+
+Document Dogfood setup
 
 Add Feedback button
   * Link github issues
@@ -37,6 +47,10 @@ On every function entry,
   * resume.
 
 ## Done
+
+Intercept addListeners to track turns. Begin with window, 'load'.
+  * set global __qp.turn
+
 ensure that _editors cannot be used before being set.
 
 knockout editors for basic recall upon reload
