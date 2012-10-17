@@ -102,7 +102,7 @@ The long-range goal is to migrate the patches in devtoolsExtended down to devtoo
 * (We'll need to work on loops, for now we'll only record the last value). (todo)
 * The values stored are created by __qp.trace(), they must be JSONable objects. (todo)
 
-**qpp panel refresh **
+**qpp panel refresh**
 * log-scrubber updates with markers for errors etc. (todo)
 * messages in the visible view port are rendered.  (todo)
 * The selected editor buffer is shown and tracing data for its URL is requested from the page (QPOutput)
