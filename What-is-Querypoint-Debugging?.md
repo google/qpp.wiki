@@ -1,6 +1,6 @@
-Debugging tools reveal the internal state of programs.  Developers use these tools to understand why the output of a program fails to match their expectations for a given input. Querypoint debugging is a new way to reveal the internal state of programs invented by Salman Mirghasemi during his PhD work at EPFL [citation].
-
 Imagine debugging a program and finding a suspicious value in an object in the program's internal state. What previous operation in the program caused that value? A Querypoint debugger re-runs (possibly part of) the program and log the changes to the object, reporting (for example) the source location of the last change and the changed values. 
+
+Debugging tools reveal the internal state of programs.  Developers use these tools to understand why the output of a program fails to match their expectations for a given input. Querypoint debugging is a new way to reveal the internal state of programs invented by Salman Mirghasemi during his PhD work at EPFL [citation].
 
 Querypoint debugging combines aspects of breakpoint and logging debugging. It's interactive like breakpoint debugging and it re-runs parts of the program like breakpoint debugging, but like logging it gathers information from different source locations at different times. 
 
@@ -28,5 +28,6 @@ Querypoint debugging logs values from the running program but organizes these va
 
 Querypoint debugging accelerates the cycle of debugging. Querypoint debugging incorporates static and dynamic analysis behind the new information to accelerate the hypothesis verification cycles.  For example, the developer may ask for the 'last-change' of a suspicious value and the debugger provides a new view of the program's internal state at the point where that change is made.  
 
-Querypoints can be chained: after asking for the 'last-change' on a suspicious value, another 'last-change' can be requested from the results of the first query. Here we begin to see how Querypoint debugging can open a new avenue for debugging. Beyond accelerating the debugging cycle, we can use the symbolic analysis across multiple debugging cycles to help developers review the hypotheses they have already explored. But perhaps we have enough to do for now...
+Querypoints can be chained: after asking for the 'last-change' on a suspicious value, another 'last-change' can be requested from the results of the first query. Here we begin to see how Querypoint debugging can open a new avenue for debugging. Beyond accelerating the debugging cycle, we can use the symbolic analysis across multiple debugging cycles to help developers review the hypotheses they have already explored. 
 
+The problem with breakpoint debugging is that you can only observe things at a single point in time. Logging lets easily compare values across time, but requires tons of typing. Querypoint debugging is the best of both worlds.
