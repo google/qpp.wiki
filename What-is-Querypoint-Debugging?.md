@@ -1,6 +1,6 @@
 Imagine debugging a program and finding a suspicious value in an object in the program's internal state. What previous operation in the program caused that value? A Querypoint debugger re-runs (possibly part of) the program and log the changes to the object, reporting (for example) the source location of the last change and the changed values. 
 
-Debugging tools reveal the internal state of programs.  Developers use these tools to understand why the output of a program fails to match their expectations for a given input. Querypoint debugging is a new way to reveal the internal state of programs invented by Salman Mirghasemi during his PhD work at EPFL [citation].
+Debugging tools reveal the internal state of programs.  Developers use these tools to understand why the output of a program fails to match their expectations for a given input. Querypoint debugging is a new way to reveal the internal state of programs invented by [Salman Mirghasemi](https://github.com/google/qpp/wiki/Salman-Mirghasemi's-Work-on-Querypoint-Debugging) during his PhD work at EPFL [citation].
 
 Querypoint debugging combines aspects of breakpoint and logging debugging. It's interactive like breakpoint debugging and it re-runs parts of the program like breakpoint debugging, but like logging it gathers information from different source locations at different times. 
 
