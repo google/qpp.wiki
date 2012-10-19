@@ -11,3 +11,5 @@ Compiler experience a plus.
 Web user interface design/development a plus.
 git experience a plus.
 Open source experience a plus.
+
+For more information [explore this project](https://github.com/google/qpp/wiki/_pages) or [contact me](mailto:johnjbarton@google.com)
