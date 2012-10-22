@@ -6,6 +6,9 @@ beginning trace data formatting and UI
 
 ## Todo
 
+Attach traceData to AST 
+ * on demand when the file is selected in the editor
+
 Present strings in table to the left of the source
   * sync with lines of source using indicator grabber over line numbers
   * alternate line coloring on source and data tables to visually connect them
