@@ -1,17 +1,18 @@
 ## Status
-devtoolsExtended adequate, pretty solid.
-Editor adequate,
-trancoding working
-beginning trace data formatting and UI
+* devtoolsExtended adequate, pretty solid.
+* Editor adequate,
+* trancoding working
+* beginning trace data formatting and UI
 
 ## Todo
 
-Attach traceData to AST 
- * on demand when the file is selected in the editor
+Create TraceViewModel for a AST branch
 
 Present strings in table to the left of the source
   * sync with lines of source using indicator grabber over line numbers
   * alternate line coloring on source and data tables to visually connect them
+
+Switch to flexbox model UI
 
 preprocessingScript: 
   * Update Inspector.json, load dynamically for crx2app
@@ -41,6 +42,11 @@ On every function entry,
   * resume.
 
 ## Done
+Add [?] help button to status bar
+Attach traceData to AST 
+ * on demand when the file is selected in the editor
+
+
 Document Dogfood setup
 
 Change linearize to write into __qp[fileURL][offset][turn][callIndex]
