@@ -24,7 +24,20 @@ __qp_147;
 ```
 The last statement here ensures that the assignment statements value is available the same way before and after the transformation.
 
-In general, whenever we encounter an compound expression we replace it with a temporary and insert a `var` declaration for that temporary above the current statement.  
+In general, whenever we encounter an compound expression in a value-producing position we replace it with a temporary and insert a `var` declaration for that temporary above the current statement. For example, `foo(a + b);` becomes
+```javascript
+var __qp_22 = a;
+var __qp_27 = b;
+var __qp_25 = __qp_22 + __qp_27;
+var __qp_20 = foo(__qp_25);
+```
+When we encounter a compound expression in a value-consuming position (assignment) we replace it with a var declaration initialized with the compound expression (a LeftHandSideExpression).  For example, `b = a;` becomes
+```javascript
+var __qp_12 = b; 
+var __qp_14 = b = a;
+__qp_14;
+```
+We don't linearize the left-hand side at the assignment node, only its constituent expressions.
 
 Some operators are themselves compound expressions: ++, += and friends. These need to be expanded then linearized. For example,
 ```javascript
@@ -43,15 +56,44 @@ expr++
 ```
 becomes
 ```javascript
-(temp=a, a=a+1, temp)
+(temp=expr, expr=expr+1, temp)
 ```
-so the linear form is
+ The expression `expr` must be a reference. A linear form is
 ```javascript
-var __qp_11 = a;
-var __qp_13 = a = __qp_11 + 1;
+var __qp_11 = expr;
+var __qp_13 = ++expr;
+__qp_13; // trace write
+__qp_11; // trace read
+```
+This is not the linearization of `expr = expr + 1`. 
+
+Note that `expr` here is linear. Consider
+```javascript
+obj[foo()]++
+```
+where `foo()` can have side effects. We descend to the PostFixExpression and process `obj[foo()]`. We'll insert a declaration for the lookup expression:
+```javascript
+var __qp_9 = foo();
+var __qp_11 = obj[__qp_9];
+var __qp_13 = ++obj[__qp_9];
+__qp_13;
 __qp_11;
 ```
-This is not the linearization of `a = a + 1`.
+Thus we don't compute `foo()` twice when we expand the post fix operator.
+
+Linearizing member access must bind the 'this' object if the member is a function and if the use is in a function call. For example, `obj.foo(5)` is not equivalent to:
+```javascript
+var __qp_9 = obj.foo;
+var __qp_12 = 5;
+var __qp_11 = __qp_9(__qp_12);
+```
+Instead we need 
+```javascript
+var __qp_9 = obj.foo.bind(obj);
+var __qp_12 = 5;
+var __qp_11 = __qp_9(__qp_12);
+```
+
 
 When the compound expression appears in a loop things get much more complicated.  For example,
 ```javascript
