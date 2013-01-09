@@ -1,4 +1,4 @@
-The Querypoint Prototype uses Chrome Devtools technology so it supports remote debugging.  In fact, remote debugging is the only way to debug the Querypoint Prototype.
+The Querypoint Prototype uses Chrome Devtools technology so it supports remote debugging.  In fact, remote debugging is the only way to debug the Querypoint Prototype. (Currently you should use Chrome dev channel or Canary for the Querypoint Prototype)
 
 Setup:
   1) Run two different copies of Chrome by using different values for [--user-data-directory](http://www.chromium.org/user-experience/user-data-directory).  For example, the directories might be chromeClient and chromeServer.
