@@ -1,11 +1,38 @@
 ## Status
 * devtoolsExtended adequate, pretty solid.
 * Editor adequate,
-* trancoding working
-* beginning trace data formatting and UI
+* transcoding working
+* adequate trace data formatting and UI
+* too buggy, some features not working
 
 ## Todo
 
+Close issues
+
+Bundle all three extensions into one for ease of install
+  * devtoolsExtended can host others as built-ins.
+  ** change default extn URLs and enable by default
+  ** make extn id for devtools-save in QPP configurable
+  * qpp
+  * (modified) devtools-save
+
+Add Feedback button
+  * Link github issues
+
+More ways to save output
+  * HTTP PUT to Orion
+  * DAV support is in devtools-save, node module: https://github.com/mikedeboer/jsDAV
+
+
+On every function entry, 
+  * if (__qp[fileURL_line_col]) { return __qp[file_line_col].apply(this,arguments); }
+  * then if we edit file_URL at function line_col, 
+  * break on that line,
+  * compile the new source by eval on frame
+  * set the ref to the new function
+  * resume.
+
+## Done
 Create TraceViewModel for a AST branch
 
 Present strings in table to the left of the source
@@ -19,29 +46,6 @@ preprocessingScript:
   * ExtensionServer.js line 400 add param
   * wait for https://bugs.webkit.org/show_bug.cgi?id=80992 
 
-Add Feedback button
-  * Link github issues
-
-More ways to save output
-  * HTTP PUT to Orion
-  * DAV support is in devtools-save, node module: https://github.com/mikedeboer/jsDAV
-
-Bundle all three extensions into one for ease of install
-  * devtoolsExtended can host others as built-ins.
-  ** change default extn URLs and enable by default
-  ** make extn id for devtools-save in QPP configurable
-  * qpp
-  * (modified) devtools-save
-
-On every function entry, 
-  * if (__qp[fileURL_line_col]) { return __qp[file_line_col].apply(this,arguments); }
-  * then if we edit file_URL at function line_col, 
-  * break on that line,
-  * compile the new source by eval on frame
-  * set the ref to the new function
-  * resume.
-
-## Done
 Add [?] help button to status bar
 Attach traceData to AST 
  * on demand when the file is selected in the editor
