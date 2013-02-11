@@ -13,6 +13,8 @@ The Querypoint panel should be available.
 
 For JS development work, use the [Remote Debugging](https://github.com/google/qpp/wiki/Remote-Debugging-with-the-Querypoint-Prototype) setup. Then you can open normal Chrome Devtools on the 'client' (the browser running the querypoint debugger). JS debugging will not work properly if you open Chrome Devtools on qpp with a single browser (since qpp uses the devtools infrastructure underneath).
 
+The code should follow the [http://google-styleguide.googlecode.com/svn/trunk/javascriptguide.xml Google JavaScript Style guide]. 
+
 Testing:
 
 Use the [Remote Debugging](https://github.com/google/qpp/wiki/Remote-Debugging-with-the-Querypoint-Prototype) setup and install [testRunner](https://github.com/google/testRunner) as an extension in the 'client' browser. Open the querypoint debugger and then open Chrome devtools on that window (control+shift+I). The Chrome Devtools will have a testRunner panel to drive the feature tests.
