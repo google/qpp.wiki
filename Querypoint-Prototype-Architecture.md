@@ -60,11 +60,13 @@ The long-range goal is to migrate the patches in devtoolsExtended down to devtoo
 * View: iframe's HTML written from knockout templates.
 
 **qpp UI**
-* log scrubber, a horizontal scroll bar for the log view going down the page. 
-* log, expandable console output records with line links replaced by source lines
-* editors, console source lines expand into Editor instances (not links to editors)
-* editors status bar, command input, status: dirty, saved but not reloaded, saved but hot-loaded.
-* CodeMirror editor included, see EditorByCodeMirror.js for API to editors.
+* log scrubber, a horizontal scroll bar for the log view going down the page.
+(Becoming a 'turn-scrubber' with log messages embedded as a side effect.) 
+* log, expandable console output records with line links replaced by source lines (maybe reduced or removed)
+* FileView = [ QuerypointViewModel | EditorViewModel ]
+* EditorViewModel: CodeMirror editor included, see EditorByCodeMirror.js for API to editors.
+* Status bar = { command input | counters: dirty, saved-but-not-reloaded, saved-but-hot-loaded}.
+
 
 ## Runtime Architecture
 ### devtoolsExtended runtime architecture
@@ -117,4 +119,3 @@ The long-range goal is to migrate the patches in devtoolsExtended down to devtoo
 * breakpoints (todo)
 * integration with compiler for error messages, completion (todo)
 * context menu for Querypoint operations (todo)
-
