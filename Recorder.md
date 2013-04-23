@@ -20,3 +20,6 @@ Pro: works. Con: spreads message array across logScrubber and recorder.
 
 ## Special Event Implementation
 
+One message array, recording as special events. The play/erase buttons are inserted as events with type="recorder-play" and type="recorder-erase".
+
+Pro: message array is uniform, not directly involving recorder.
